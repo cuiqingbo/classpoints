@@ -1,105 +1,307 @@
+/**
+ * 学生积分管理系统 - 样式表
+ * 包含系统主题变量、布局组件、交互元素等完整样式定义
+ */
+
+/* ========================= 主题变量定义 ========================= */
 :root {
-  --primary: #5b8def;
-  --primary-600: #4776e6;
-  --accent: #ffce3a;
-  --accent-2: #ff8ba7;
-  --bg: #f5f7ff;
-  --panel: #ffffff;
-  --text: #1f2937;
-  --muted: #8a97b6;
-  --success: #22c55e;
-  --danger: #ef4444;
-  --shadow: 0 10px 30px rgba(59, 130, 246, 0.08);
+  --primary: #5b8def;          /* 主色调 - 蓝色 */
+  --primary-600: #4776e6;      /* 主色调加深 */
+  --accent: #ffce3a;           /* 强调色 - 黄色 */
+  --accent-2: #ff8ba7;         /* 辅助强调色 - 粉色 */
+  --bg: #f5f7ff;               /* 背景色 - 浅灰蓝 */
+  --panel: #ffffff;            /* 面板背景色 - 白色 */
+  --text: #1f2937;             /* 文本主色 - 深灰 */
+  --muted: #8a97b6;            /* 次要文本色 - 中灰 */
+  --success: #22c55e;          /* 成功状态色 - 绿色 */
+  --danger: #ef4444;           /* 危险状态色 - 红色 */
+  --shadow: 0 10px 30px rgba(59, 130, 246, 0.08); /* 默认阴影效果 */
 }
 
-* { box-sizing: border-box; }
-html, body { height: 100%; }
+/* ========================= 基础样式重置 ========================= */
+* { box-sizing: border-box; }  /* 统一盒模型计算方式 */
+html, body { height: 100%; }   /* 确保页面占满全屏高度 */
+
 body {
-  margin: 0;
+  margin: 0;                   /* 清除默认外边距 */
+  /* 使用系统无衬线字体栈，确保跨平台一致性 */
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
     Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', Arial, 'Noto Sans',
     'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
-  color: var(--text);
-  background: var(--bg);
+  color: var(--text);          /* 使用主题文本色 */
+  background: var(--bg);       /* 使用主题背景色 */
 }
 
+/* ========================= 头部导航样式 ========================= */
 .app-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 18px;
-  background: linear-gradient(90deg, var(--primary), var(--primary-600));
-  color: #fff;
-  box-shadow: var(--shadow);
+  display: flex;               /* 使用flex布局 */
+  align-items: center;         /* 垂直居中对齐 */
+  gap: 12px;                   /* 元素间距 */
+  padding: 12px 18px;          /* 内边距 */
+  background: linear-gradient(90deg, var(--primary), var(--primary-600)); /* 渐变背景 */
+  color: #fff;                 /* 白色文本 */
+  box-shadow: var(--shadow);   /* 添加阴影效果 */
 }
-.logo { font-size: 24px; filter: drop-shadow(0 2px 0 rgba(0,0,0,0.1)); }
-.title { font-weight: 800; letter-spacing: 0.5px; }
-.spacer { flex: 1; }
-.actions { display: flex; gap: 8px; }
 
+.logo { 
+  font-size: 24px;             /* 图标大小 */
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,0.1)); /* 文字阴影 */
+}
+
+.title { 
+  font-weight: 800;            /* 粗体标题 */
+  letter-spacing: 0.5px;       /* 字符间距 */
+}
+
+.spacer { flex: 1; }           /* 占据剩余空间，实现元素右对齐 */
+.actions { display: flex; gap: 8px; } /* 操作按钮容器 */
+
+/* ========================= 标签页样式 ========================= */
 .tabs {
-  display: flex;
-  gap: 6px;
-  padding: 8px 10px;
-  background: transparent;
+  display: flex;               /* 横向排列 */
+  gap: 6px;                    /* 标签间距 */
+  padding: 8px 10px;           /* 内边距 */
+  background: transparent;     /* 透明背景 */
 }
+
 .tab {
-  padding: 8px 14px;
-  border: none;
-  background: #fff;
-  border-radius: 999px;
-  cursor: pointer;
-  box-shadow: var(--shadow);
+  padding: 8px 14px;           /* 内边距 */
+  border: none;                /* 无边框 */
+  background: #fff;            /* 白色背景 */
+  border-radius: 999px;        /* 圆形边角 */
+  cursor: pointer;             /* 指针样式 */
+  box-shadow: var(--shadow);   /* 阴影效果 */
 }
-.tab.active { background: var(--accent); color: #1f2937; }
 
-.view-container { padding: 16px; }
-.view { display: none; }
-.view.active { display: block; }
+.tab.active { 
+  background: var(--accent);   /* 激活状态使用强调色 */
+  color: #1f2937;              /* 深色文本 */
+}
 
-.panel { background: var(--panel); border: 0; border-radius: 16px; box-shadow: var(--shadow); }
-.panel-header { display:flex; align-items:center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px dashed #e5e7eb; }
-.panel-body { padding: 14px 18px; }
+/* ========================= 内容区域样式 ========================= */
+.view-container { 
+  padding: 16px;               /* 容器内边距 */
+}
 
-.btn { padding: 8px 14px; border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; cursor: pointer; transition: transform .05s ease, box-shadow .2s ease; box-shadow: var(--shadow); }
-.btn:hover { transform: translateY(-1px); }
-.btn.primary { background: var(--accent); color: #1f2937; border-color: transparent; }
-.btn.success { background: var(--success); color: #fff; border-color: transparent; }
-.btn.danger { background: var(--danger); color: #fff; border-color: transparent; }
+.view { 
+  display: none;               /* 默认隐藏内容区域 */
+}
 
-.table { width: 100%; border-collapse: collapse; }
-.table th, .table td { padding: 10px 12px; border-bottom: 1px dashed #e5e7eb; }
-.table th { text-align: left; color: #475569; font-weight: 700; }
+.view.active { 
+  display: block;              /* 激活状态显示内容 */
+}
 
-.placeholder { color: var(--muted); }
+/* ========================= 面板组件样式 ========================= */
+.panel { 
+  background: var(--panel);    /* 面板背景色 */
+  border: 0;                   /* 无边框 */
+  border-radius: 16px;         /* 圆角 */
+  box-shadow: var(--shadow);   /* 阴影效果 */
+}
 
-.app-footer { text-align: center; color: #94a3b8; padding: 10px; }
+.panel-header { 
+  display:flex;                /* Flex布局 */
+  align-items:center;          /* 垂直居中 */
+  justify-content: space-between; /* 两端对齐 */
+  padding: 14px 18px;          /* 内边距 */
+  border-bottom: 1px dashed #e5e7eb; /* 底部虚线边框 */
+}
 
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
-.card { border: 0; border-radius: 16px; background: linear-gradient(180deg, #fff, #f9fbff); padding: 14px; display:flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
-.card::after { content: '★'; position: absolute; right: -8px; top: -10px; font-size: 48px; color: rgba(255,206,58,0.15); transform: rotate(20deg); }
-.card .name { font-weight: 800; font-size: 18px; }
-.card .info { color: #64748b; font-size: 12px; }
-.card .score { font-size: 20px; color: #111827; }
-.card .ops { display:flex; gap: 8px; flex-wrap: wrap; }
-.badge { position: absolute; left: 12px; top: 12px; background: var(--accent-2); color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 12px; box-shadow: var(--shadow); }
+.panel-body { 
+  padding: 14px 18px;          /* 内边距 */
+}
 
-/* Modals */
+/* ========================= 按钮样式 ========================= */
+.btn { 
+  padding: 8px 14px;           /* 内边距 */
+  border: 1px solid #e5e7eb;   /* 边框 */
+  border-radius: 10px;         /* 圆角 */
+  background: #fff;            /* 白色背景 */
+  cursor: pointer;             /* 指针样式 */
+  transition: transform .05s ease, box-shadow .2s ease; /* 过渡效果 */
+  box-shadow: var(--shadow);   /* 阴影 */
+}
+
+.btn:hover { 
+  transform: translateY(-1px); /* 悬停上移效果 */
+}
+
+.btn.primary { 
+  background: var(--accent);   /* 主要按钮使用强调色 */
+  color: #1f2937;              /* 深色文本 */
+  border-color: transparent;   /* 无边框 */
+}
+
+.btn.success { 
+  background: var(--success);  /* 成功按钮使用绿色 */
+  color: #fff;                 /* 白色文本 */
+  border-color: transparent;   /* 无边框 */
+}
+
+.btn.danger { 
+  background: var(--danger);   /* 危险按钮使用红色 */
+  color: #fff;                 /* 白色文本 */
+  border-color: transparent;   /* 无边框 */
+}
+
+/* ========================= 表格样式 ========================= */
+.table { 
+  width: 100%;                 /* 宽度100% */
+  border-collapse: collapse;   /* 合并边框 */
+}
+
+.table th, .table td { 
+  padding: 10px 12px;          /* 单元格内边距 */
+  border-bottom: 1px dashed #e5e7eb; /* 虚线分隔 */
+}
+
+.table th { 
+  text-align: left;            /* 左对齐标题 */
+  color: #475569;              /* 灰色文本 */
+  font-weight: 700;            /* 粗体 */
+}
+
+/* ========================= 占位符样式 ========================= */
+.placeholder { 
+  color: var(--muted);         /* 使用次要文本色 */
+}
+
+/* ========================= 页脚样式 ========================= */
+.app-footer { 
+  text-align: center;          /* 居中对齐 */
+  color: #94a3b8;              /* 浅灰色文本 */
+  padding: 10px;               /* 内边距 */
+}
+
+/* ========================= 卡片组件样式 ========================= */
+.cards { 
+  display: grid;               /* 网格布局 */
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* 自适应列宽 */
+  gap: 16px;                   /* 卡片间距 */
+}
+
+.card { 
+  border: 0;                   /* 无边框 */
+  border-radius: 16px;         /* 圆角 */
+  background: linear-gradient(180deg, #fff, #f9fbff); /* 渐变背景 */
+  padding: 14px;               /* 内边距 */
+  display:flex;                /* Flex布局 */
+  flex-direction: column;      /* 垂直排列 */
+  gap: 10px;                   /* 元素间距 */
+  box-shadow: var(--shadow);   /* 阴影效果 */
+  position: relative;          /* 相对定位，用于徽章定位 */
+  overflow: hidden;            /* 溢出隐藏 */
+}
+
+/* 装饰性星星元素 */
+.card::after { 
+  content: '★';                /* 星星符号 */
+  position: absolute;          /* 绝对定位 */
+  right: -8px; top: -10px;     /* 右上角定位 */
+  font-size: 48px;             /* 大号字体 */
+  color: rgba(255,206,58,0.15); /* 半透明黄色 */
+  transform: rotate(20deg);    /* 旋转角度 */
+}
+
+.card .name { 
+  font-weight: 800;            /* 粗体名称 */
+  font-size: 18px;             /* 字体大小 */
+}
+
+.card .info { 
+  color: #64748b;              /* 灰色文本 */
+  font-size: 12px;             /* 小号字体 */
+}
+
+.card .score { 
+  font-size: 20px;             /* 大号字体 */
+  color: #111827;              /* 深色文本 */
+}
+
+.card .ops { 
+  display:flex;                /* 横向排列 */
+  gap: 8px;                    /* 按钮间距 */
+  flex-wrap: wrap;             /* 自动换行 */
+}
+
+.badge { 
+  position: absolute;          /* 绝对定位 */
+  left: 12px; top: 12px;       /* 左上角定位 */
+  background: var(--accent-2); /* 辅助强调色背景 */
+  color: #fff;                 /* 白色文本 */
+  padding: 2px 8px;            /* 内边距 */
+  border-radius: 999px;        /* 圆形边角 */
+  font-size: 12px;             /* 小号字体 */
+  box-shadow: var(--shadow);   /* 阴影效果 */
+}
+
+/* ========================= 模态框样式 ========================= */
 .modal-overlay {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 1000;
+  position: fixed;             /* 固定定位 */
+  inset: 0;                    /* 覆盖全屏 */
+  background: rgba(0,0,0,0.35); /* 半透明黑色背景 */
+  z-index: 1000;               /* 层级 */
 }
+
 .modal {
-  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  background: #fff; border: 0; border-radius: 16px; width: 460px; max-width: 92vw;
-  z-index: 1001; box-shadow: var(--shadow);
+  position: fixed;             /* 固定定位 */
+  left: 50%; top: 50%;         /* 居中定位 */
+  transform: translate(-50%, -50%); /* 精确居中 */
+  background: #fff;            /* 白色背景 */
+  border: 0;                   /* 无边框 */
+  border-radius: 16px;         /* 圆角 */
+  width: 460px;                /* 固定宽度 */
+  max-width: 92vw;             /* 响应式最大宽度 */
+  z-index: 1001;               /* 覆盖遮罩层 */
+  box-shadow: var(--shadow);   /* 阴影效果 */
 }
-.modal-header, .modal-footer { padding: 14px 18px; border-bottom: 1px dashed #e5e7eb; display:flex; align-items:center; justify-content: space-between; }
-.modal-footer { border-top: 1px dashed #e5e7eb; border-bottom: none; }
-.modal-title { font-weight: 700; }
-.modal-body { padding: 14px 18px; display:flex; flex-direction: column; gap: 10px; }
-.modal-close { border: none; background: transparent; font-size: 18px; cursor: pointer; }
-.form-row { display:flex; flex-direction: column; gap: 6px; }
-.form-row label { color: #64748b; font-size: 12px; }
-.form-row input, .form-row select { padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: inset 0 1px 0 rgba(0,0,0,0.02); }
 
+.modal-header, .modal-footer { 
+  padding: 14px 18px;          /* 内边距 */
+  border-bottom: 1px dashed #e5e7eb; /* 虚线分隔 */
+  display:flex;                /* Flex布局 */
+  align-items:center;          /* 垂直居中 */
+  justify-content: space-between; /* 两端对齐 */
+}
 
+.modal-footer { 
+  border-top: 1px dashed #e5e7eb; /* 顶部虚线 */
+  border-bottom: none;         /* 无底部边框 */
+}
+
+.modal-title { 
+  font-weight: 700;            /* 粗体标题 */
+}
+
+.modal-body { 
+  padding: 14px 18px;          /* 内边距 */
+  display:flex;                /* Flex布局 */
+  flex-direction: column;      /* 垂直排列 */
+  gap: 10px;                   /* 元素间距 */
+}
+
+.modal-close { 
+  border: none;                /* 无边框 */
+  background: transparent;     /* 透明背景 */
+  font-size: 18px;             /* 大号字体 */
+  cursor: pointer;             /* 指针样式 */
+}
+
+/* ========================= 表单元素样式 ========================= */
+.form-row { 
+  display:flex;                /* Flex布局 */
+  flex-direction: column;      /* 垂直排列 */
+  gap: 6px;                    /* 元素间距 */
+}
+
+.form-row label { 
+  color: #64748b;              /* 灰色文本 */
+  font-size: 12px;             /* 小号字体 */
+}
+
+.form-row input, .form-row select { 
+  padding: 10px 12px;          /* 内边距 */
+  border: 1px solid #e5e7eb;   /* 边框 */
+  border-radius: 10px;         /* 圆角 */
+  box-shadow: inset 0 1px 0 rgba(0,0,0,0.02); /* 内阴影 */
+}
