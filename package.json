@@ -1,0 +1,49 @@
+{
+  "name": "classpoints",
+  "version": "0.1.0",
+  "private": true,
+  "description": "班级积分管理系统 - 单机桌面版 (Electron)",
+  "author": "ClassPoints",
+  "productName": "ClassPoints",
+  "appId": "com.classpoints.app",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win portable",
+    "build:dir": "electron-builder --dir",
+    "rebuild:electron": "electron-rebuild -f -w better-sqlite3",
+    "postinstall": "electron-rebuild -f -w better-sqlite3"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "27.3.11",
+    "electron-builder": "24.13.3",
+    "electron-rebuild": "3.5.0"
+  },
+  "dependencies": {
+    "better-sqlite3": "9.4.5"
+  },
+  "build": {
+    "asar": true,
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**",
+      "db/**",
+      "services/**",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "win": {
+      "target": ["portable"],
+      "icon": "build/icon.ico",
+      "artifactName": "ClassPoints_${version}_win_portable.exe"
+    },
+    "portable": {
+      "artifactName": "ClassPoints_${version}_portable.exe"
+    }
+  }
+}
+

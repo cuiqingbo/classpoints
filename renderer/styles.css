@@ -1,0 +1,105 @@
+:root {
+  --primary: #5b8def;
+  --primary-600: #4776e6;
+  --accent: #ffce3a;
+  --accent-2: #ff8ba7;
+  --bg: #f5f7ff;
+  --panel: #ffffff;
+  --text: #1f2937;
+  --muted: #8a97b6;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --shadow: 0 10px 30px rgba(59, 130, 246, 0.08);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+    Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', Arial, 'Noto Sans',
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-600));
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+.logo { font-size: 24px; filter: drop-shadow(0 2px 0 rgba(0,0,0,0.1)); }
+.title { font-weight: 800; letter-spacing: 0.5px; }
+.spacer { flex: 1; }
+.actions { display: flex; gap: 8px; }
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  background: transparent;
+}
+.tab {
+  padding: 8px 14px;
+  border: none;
+  background: #fff;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.tab.active { background: var(--accent); color: #1f2937; }
+
+.view-container { padding: 16px; }
+.view { display: none; }
+.view.active { display: block; }
+
+.panel { background: var(--panel); border: 0; border-radius: 16px; box-shadow: var(--shadow); }
+.panel-header { display:flex; align-items:center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px dashed #e5e7eb; }
+.panel-body { padding: 14px 18px; }
+
+.btn { padding: 8px 14px; border: 1px solid #e5e7eb; border-radius: 10px; background: #fff; cursor: pointer; transition: transform .05s ease, box-shadow .2s ease; box-shadow: var(--shadow); }
+.btn:hover { transform: translateY(-1px); }
+.btn.primary { background: var(--accent); color: #1f2937; border-color: transparent; }
+.btn.success { background: var(--success); color: #fff; border-color: transparent; }
+.btn.danger { background: var(--danger); color: #fff; border-color: transparent; }
+
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 10px 12px; border-bottom: 1px dashed #e5e7eb; }
+.table th { text-align: left; color: #475569; font-weight: 700; }
+
+.placeholder { color: var(--muted); }
+
+.app-footer { text-align: center; color: #94a3b8; padding: 10px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.card { border: 0; border-radius: 16px; background: linear-gradient(180deg, #fff, #f9fbff); padding: 14px; display:flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow); position: relative; overflow: hidden; }
+.card::after { content: '★'; position: absolute; right: -8px; top: -10px; font-size: 48px; color: rgba(255,206,58,0.15); transform: rotate(20deg); }
+.card .name { font-weight: 800; font-size: 18px; }
+.card .info { color: #64748b; font-size: 12px; }
+.card .score { font-size: 20px; color: #111827; }
+.card .ops { display:flex; gap: 8px; flex-wrap: wrap; }
+.badge { position: absolute; left: 12px; top: 12px; background: var(--accent-2); color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 12px; box-shadow: var(--shadow); }
+
+/* Modals */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 1000;
+}
+.modal {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  background: #fff; border: 0; border-radius: 16px; width: 460px; max-width: 92vw;
+  z-index: 1001; box-shadow: var(--shadow);
+}
+.modal-header, .modal-footer { padding: 14px 18px; border-bottom: 1px dashed #e5e7eb; display:flex; align-items:center; justify-content: space-between; }
+.modal-footer { border-top: 1px dashed #e5e7eb; border-bottom: none; }
+.modal-title { font-weight: 700; }
+.modal-body { padding: 14px 18px; display:flex; flex-direction: column; gap: 10px; }
+.modal-close { border: none; background: transparent; font-size: 18px; cursor: pointer; }
+.form-row { display:flex; flex-direction: column; gap: 6px; }
+.form-row label { color: #64748b; font-size: 12px; }
+.form-row input, .form-row select { padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 10px; box-shadow: inset 0 1px 0 rgba(0,0,0,0.02); }
+
+

@@ -9,9 +9,11 @@
 
 #### 安装教程
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+1.  打开命令行，在 classpoints 目录执行:
+    npm i
+    npm run start
+2.  应用窗口出现后，可在“学生管理”页查看示例界面。
+3.  正式发布将提供便携版 exe，无需 npm。
 
 #### 使用说明
 
